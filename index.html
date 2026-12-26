@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>收集冊｜蓬蓬兔・大耳狗圖鑑</title>
+<meta name="description" content="蓬蓬兔（Sugarcocomuu）與大耳狗（Cinnamoroll）搪膠毛絨盲盒的公開收集圖鑑，依已買／未買／沒興趣整理。">
+<meta property="og:title" content="收集冊｜蓬蓬兔・大耳狗圖鑑">
+<meta property="og:description" content="蓬蓬兔與大耳狗搪膠毛絨盲盒的公開收集圖鑑。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fff5f8">
+<style>
+:root{
+  --bg:#fff8fa; --card:#fff; --ink:#5b4350; --muted:#a48794; --line:#f6dbe4;
+  --pink:#f27ba7; --pink-soft:#ffe3ee; --green:#3d9d6e; --green-soft:#dff3e8;
+  --grey:#9a9398; --grey-soft:#eee9ec; --tag:#b07d2b; --tag-soft:#fdf0d5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+body{max-width:880px;margin:0 auto;padding:0 12px 40px}
+header{padding:22px 4px 6px;text-align:center}
+h1{margin:0;font-size:26px;letter-spacing:.18em;color:#d14d82}
+.sub{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:16px 0 10px}
+.tab{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:14px;
+  padding:10px 4px;font-size:16px;font-weight:700;color:var(--muted);cursor:pointer}
+.tab small{display:block;font-size:11px;font-weight:400;margin-top:2px}
+.tab.on{border-color:var(--pink);color:#d14d82;background:var(--pink-soft)}
+.intro{border:1px solid var(--line);background:var(--card);border-radius:14px;margin-bottom:12px}
+.intro button{width:100%;text-align:left;background:none;border:0;padding:11px 14px;
+  font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between}
+.intro .body{display:none;padding:0 14px 13px;font-size:14px;line-height:1.75;color:#7a5c6a}
+.intro.open .body{display:block}
+.intro .arrow{color:var(--pink);transition:transform .2s}
+.intro.open .arrow{transform:rotate(180deg)}
+.search{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
+  padding:11px 14px;font-size:15px;color:var(--ink);outline:none;margin-bottom:10px}
+.search:focus{border-color:var(--pink)}
+.filters{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+  padding:6px 14px;font-size:14px;color:var(--muted);cursor:pointer}
+.chip.on{border-color:var(--pink);background:var(--pink);color:#fff;font-weight:700}
+.countline{font-size:12.5px;color:var(--muted);margin:4px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:800px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit;width:100%}
+.card:active{transform:scale(.98)}
+.thumb{position:relative;aspect-ratio:3/4;background:#fff2f6;overflow:hidden}
+.thumb img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.card.grey .thumb img{filter:grayscale(1);opacity:.72}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;background:#f1e9ec;color:#b3a3ab;text-align:center;padding:8px}
+.ph .code{font-size:13px;font-weight:700;word-break:break-all}
+.ph .nm{font-size:11.5px;line-height:1.4}
+.status{position:absolute;top:6px;left:6px;z-index:2;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:999px}
+.st-bought{background:var(--green-soft);color:var(--green)}
+.st-want{background:var(--pink-soft);color:#d14d82}
+.st-skip{background:var(--grey-soft);color:var(--grey)}
+.ltag{position:absolute;top:6px;right:6px;z-index:2;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:999px;background:var(--tag-soft);color:var(--tag)}
+.meta{padding:7px 8px 9px;font-size:12px;color:var(--muted);line-height:1.5}
+.meta .code{color:var(--ink);font-weight:600;word-break:break-all}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 10px;font-size:14px;line-height:1.8}
+footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(80,40,58,.45);display:none;z-index:50;
+  align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;
+  border-radius:20px 20px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:560px){.overlay{align-items:center}.sheet{border-radius:20px}}
+.sheet .close{float:right;border:0;background:var(--pink-soft);color:#d14d82;width:32px;height:32px;
+  border-radius:50%;font-size:16px;cursor:pointer}
+.dimg{position:relative;aspect-ratio:4/3;background:#fff2f6;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.dimg img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.dname{font-size:19px;font-weight:800;margin:0 36px 2px 0;line-height:1.4}
+.dorig{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.rows{border-top:1px solid var(--line)}
+.row{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.row dt{flex:0 0 76px;color:var(--muted)}
+.row dd{margin:0;flex:1;line-height:1.55;word-break:break-word}
+.row dd small{display:block;color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.linkbtn{display:block;text-align:center;margin-top:14px;background:var(--pink);color:#fff;
+  text-decoration:none;font-weight:700;padding:12px;border-radius:12px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>收 集 冊</h1>
+  <p class="sub">蓬蓬兔・大耳狗 公開圖鑑</p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="切換角色"></nav>
+
+<section class="intro" id="intro">
+  <button id="introBtn" aria-expanded="false"><span id="introTitle">角色介紹</span><span class="arrow">▾</span></button>
+  <div class="body" id="introBody"></div>
+</section>
+
+<input class="search" id="search" type="search" placeholder="搜尋編號／名稱／系列" aria-label="搜尋編號、名稱或系列">
+<div class="filters" id="filters" aria-label="狀態篩選"></div>
+<p class="countline" id="countline"></p>
+<main class="grid" id="grid"></main>
+
+<footer>
+  圖片與資料整理自官方／通路公開資訊，價格、尺寸以官方公布為準。<br>
+  未買與沒興趣的卡片以灰階顯示，點開可看彩圖。
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const DATA = {
+ "sugar": [
+  {
+   "name": "化妝包",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "CA94101",
+   "price": "NT$800（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://image.yodobashi.com/product/100/000/001/010/012/790/100000001010012790_10204.jpg",
+   "size": "約140×150×50mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "手帳夾",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "CA94201",
+   "price": "NT$960（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://image.yodobashi.com/product/100/000/001/010/012/791/100000001010012791_10204.jpg",
+   "size": "約190×140×20mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "娃包",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "CA94301",
+   "price": "NT$880（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://img.amiami.jp/images/product/main/263/GOODS-04844238.jpg",
+   "size": "約210×120×70mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "手提袋",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "CA94401",
+   "price": "NT$1,000（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://image.yodobashi.com/product/100/000/001/010/012/793/100000001010012793_10204.jpg",
+   "size": "約210×330×110mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "尾巴吊飾",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "AB48601",
+   "price": "NT$480（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://image.yodobashi.com/product/100/000/001/010/012/794/100000001010012794_10204.jpg",
+   "size": "約155×60×60mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛票卡夾",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "AB48701",
+   "price": "NT$800（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://img.amiami.jp/images/product/main/263/GOODS-04844240.jpg",
+   "size": "約170×80×15mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "沙包小公仔",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "MV94001",
+   "price": "NT$590（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://img.amiami.jp/images/product/main/263/GOODS-04844241.jpg",
+   "size": "約100×70×60mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛公仔",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "MV94301",
+   "price": "NT$925（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://img.amiami.jp/images/product/main/263/GOODS-04844244.jpg",
+   "size": "約170×125×115mm（坐姿）",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "蕾絲圍裙吊飾",
+   "nameOrig": "圍裙款吊飾",
+   "date": "2026-08",
+   "code": "MV94101",
+   "price": "NT$850（台灣建議售價；勝明文具標NT$885）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://image.yodobashi.com/product/100/000/001/010/012/797/100000001010012797_10204.jpg",
+   "size": "約110×75×55mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "已買",
+   "tag": "",
+   "purchase": "NT$850",
+   "short": "第四彈 蓬蓬兔的休日"
+  },
+  {
+   "name": "茶杯款吊飾",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "MV94201",
+   "price": "NT$885（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://img.amiami.jp/images/product/main/263/GOODS-04844243.jpg",
+   "size": "約115×105×80mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "趴姿絨毛公仔",
+   "nameOrig": "",
+   "date": "2026-08",
+   "code": "MV94401",
+   "price": "NT$1,180（台灣代理，勝明文具）",
+   "link": "https://www.san-x.co.jp/ja/special/goods_2026_08_suc/",
+   "img": "https://img.amiami.jp/images/product/main/263/GOODS-04844245.jpg",
+   "size": "約120×160×250mm",
+   "series": "第四彈 蓬蓬兔的休日",
+   "seriesOrig": "Sugarcocomuu's Holiday",
+   "status": "未買",
+   "tag": "",
+   "short": "第四彈 蓬蓬兔的休日",
+   "purchase": ""
+  },
+  {
+   "name": "名稱未查到",
+   "nameOrig": "未查到",
+   "date": "2026-04",
+   "code": "CM58001",
+   "price": "¥1,870（約NT$374，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/release/26.03.06_SUC_NewItem.pdf",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/787/18631-787-876823d2972dad1ce7beee6eac4d5ba9-3353x1493.jpg?width=536&quality=85%2C75&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約120×120×25mm",
+   "series": "薄紗蕾絲新品",
+   "seriesOrig": "チュールレース新商品",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "薄紗蕾絲新品",
+   "purchase": ""
+  },
+  {
+   "name": "薄紗托特包",
+   "nameOrig": "チュール トートバッグ",
+   "date": "2026-04",
+   "code": "CA89201",
+   "price": "¥3,630（約NT$726，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/release/26.03.06_SUC_NewItem.pdf",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/787/18631-787-617c65d71e6eb8622946b3c61b882fc9-3900x1899.jpg?width=536&quality=85%2C75&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約400×330×10mm",
+   "series": "薄紗蕾絲新品",
+   "seriesOrig": "チュールレース新商品",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "薄紗蕾絲新品",
+   "purchase": ""
+  },
+  {
+   "name": "薄紗束口袋",
+   "nameOrig": "チュール 巾着",
+   "date": "2026-04",
+   "code": "CA89101",
+   "price": "NT$1,000（台灣代理，勝明文具；日幣¥2,640）",
+   "link": "https://www.san-x.co.jp/release/26.03.06_SUC_NewItem.pdf",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/787/18631-787-02a3928404463392b3a0f706c6516e43-3900x1490.jpg?width=536&quality=85%2C75&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約180×170×110mm",
+   "series": "薄紗蕾絲新品",
+   "seriesOrig": "チュールレース新商品",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "薄紗蕾絲新品",
+   "purchase": ""
+  },
+  {
+   "name": "薄紗小包",
+   "nameOrig": "チュール ポーチ",
+   "date": "2026-04",
+   "code": "CA89001",
+   "price": "NT$1,000（台灣代理，勝明文具；日幣¥2,750）",
+   "link": "https://www.san-x.co.jp/release/26.03.06_SUC_NewItem.pdf",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/787/18631-787-876823d2972dad1ce7beee6eac4d5ba9-3353x1493.jpg?width=536&quality=85%2C75&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約115×185×45mm",
+   "series": "薄紗蕾絲新品",
+   "seriesOrig": "チュールレース新商品",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "薄紗蕾絲新品",
+   "purchase": ""
+  },
+  {
+   "name": "吊飾娃娃",
+   "nameOrig": "ぶらさげ シュガーココムー",
+   "date": "2026-04",
+   "code": "MV76201",
+   "price": "NT$760（台灣代理，勝明文具；日幣¥1,980）",
+   "link": "https://www.san-x.co.jp/release/26.03.06_SUC_NewItem.pdf",
+   "img": null,
+   "size": "約90×60×55mm",
+   "series": "薄紗蕾絲新品",
+   "seriesOrig": "チュールレース新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "薄紗蕾絲新品",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛公仔",
+   "nameOrig": "ぬいぐるみ シュガーココムー",
+   "date": "2026-04",
+   "code": "MV76501",
+   "price": "NT$1,010（台灣代理，勝明文具；日幣¥2,640）",
+   "link": "https://www.san-x.co.jp/release/26.03.06_SUC_NewItem.pdf",
+   "img": null,
+   "size": "約165×110×115mm（坐姿）",
+   "series": "薄紗蕾絲新品",
+   "seriesOrig": "チュールレース新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "薄紗蕾絲新品",
+   "purchase": ""
+  },
+  {
+   "name": "旅行束口袋",
+   "nameOrig": "巾着",
+   "date": "2026-02",
+   "code": "CA84104",
+   "price": "¥660（約NT$132，匯率0.20估計）",
+   "link": null,
+   "img": null,
+   "size": "本體約210×180mm",
+   "series": "San-X 角色旅行系列",
+   "seriesOrig": "サンエックスキャラクターズ トラベルシリーズ",
+   "status": "未買",
+   "tag": "",
+   "short": "San-X 角色旅行系列",
+   "purchase": ""
+  },
+  {
+   "name": "一直在一起絨毛娃娃",
+   "nameOrig": "ずっといっしょぬいぐるみ",
+   "date": "2025-12",
+   "code": "MV43201",
+   "price": "未查到（定價未確認）",
+   "link": null,
+   "img": null,
+   "size": "約110×70×65mm",
+   "series": "San-X Universe 一直在一起絨毛娃娃",
+   "seriesOrig": "サンエックスユニバース ずっといっしょぬいぐるみ",
+   "status": "未買",
+   "tag": "",
+   "short": "San-X Universe 一直在一起絨毛娃娃",
+   "purchase": ""
+  },
+  {
+   "name": "午餐束口袋",
+   "nameOrig": "ランチ巾着",
+   "date": "2025-12",
+   "code": "CA80001",
+   "price": "未查到（通路折扣價¥704，定價未確認）",
+   "link": null,
+   "img": null,
+   "size": "約215×250×110mm",
+   "series": "午餐市集",
+   "seriesOrig": "ランチマーケット",
+   "status": "未買",
+   "tag": "",
+   "short": "午餐市集",
+   "purchase": ""
+  },
+  {
+   "name": "午餐餐巾",
+   "nameOrig": "ランチナフキン",
+   "date": "2025-12",
+   "code": "CH44901",
+   "price": "¥660（約NT$132，匯率0.20估計）",
+   "link": null,
+   "img": null,
+   "size": "約430×430mm",
+   "series": "午餐市集",
+   "seriesOrig": "ランチマーケット",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "午餐市集",
+   "purchase": ""
+  },
+  {
+   "name": "塑膠杯",
+   "nameOrig": "プラコップ",
+   "date": "2025-12",
+   "code": "KA33201",
+   "price": "¥605（約NT$121，匯率0.20估計）",
+   "link": null,
+   "img": null,
+   "size": "約70×φ75mm",
+   "series": "午餐市集",
+   "seriesOrig": "ランチマーケット",
+   "status": "未買",
+   "tag": "",
+   "short": "午餐市集",
+   "purchase": ""
+  },
+  {
+   "name": "筷子與筷盒",
+   "nameOrig": "はし＆はし箱",
+   "date": "2025-12",
+   "code": "KA33101",
+   "price": "未查到（通路折扣價¥748，定價未確認）",
+   "link": null,
+   "img": null,
+   "size": "ケース約30×190×15mm；はし180mm",
+   "series": "午餐市集",
+   "seriesOrig": "ランチマーケット",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "午餐市集",
+   "purchase": ""
+  },
+  {
+   "name": "午餐盒",
+   "nameOrig": "ふわっとタイトランチボックス",
+   "date": "2025-12",
+   "code": "KA33001",
+   "price": "¥1,760（約NT$352，匯率0.20估計）",
+   "link": null,
+   "img": null,
+   "size": "約125×145×55mm",
+   "series": "午餐市集",
+   "seriesOrig": "ランチマーケット",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "午餐市集",
+   "purchase": ""
+  },
+  {
+   "name": "POCOPOCO",
+   "nameOrig": "",
+   "date": "2025-10",
+   "code": "AB37603",
+   "price": "¥2,530（約NT$506，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/release/25.09-05_SXU_NEWitem.pdf",
+   "img": null,
+   "size": "約125×95×17mm",
+   "series": "絨毛拍照系列",
+   "seriesOrig": "ぬいフォトシリーズ",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "絨毛拍照系列",
+   "purchase": ""
+  },
+  {
+   "name": "造型票卡夾",
+   "nameOrig": "ダイカットパスケース",
+   "date": "2025-10",
+   "code": "PB72705",
+   "price": "¥1,100（約NT$220，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/release/25.09-05_SXU_NEWitem.pdf",
+   "img": null,
+   "size": "約165×110mm",
+   "series": "絨毛拍照系列",
+   "seriesOrig": "ぬいフォトシリーズ",
+   "status": "未買",
+   "tag": "",
+   "short": "絨毛拍照系列",
+   "purchase": ""
+  },
+  {
+   "name": "迷你絨毛清潔吊飾",
+   "nameOrig": "ミニミニぬいぐるみクリーナー シュガーココムー",
+   "date": "2025-08",
+   "code": "AB35601",
+   "price": "¥1,078（約NT$216，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659743.jpg",
+   "size": "約70×50×30mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛迷你零錢包",
+   "nameOrig": "ぬいぐるみミニコインケース シュガーココムー",
+   "date": "2025-08",
+   "code": "CK71101",
+   "price": "¥1,980（約NT$396，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659740.jpg",
+   "size": "約120×110×40mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛公仔",
+   "nameOrig": "ぬいぐるみ シュガーココムー",
+   "date": "2025-08",
+   "code": "MV32201",
+   "price": "¥2,310（約NT$462，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659737.jpg",
+   "size": "約165×120×115mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "馬克杯",
+   "nameOrig": "マグカップ",
+   "date": "2025-08",
+   "code": "TK23701",
+   "price": "¥2,420（約NT$484，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659733.jpg",
+   "size": "約76×Φ103mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "手機掛繩",
+   "nameOrig": "スマートフォンストラップ",
+   "date": "2025-08",
+   "code": "AB35501",
+   "price": "¥3,080（約NT$616，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659729.jpg",
+   "size": "ストラップ約350mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "小錢包",
+   "nameOrig": "コンパクトワレット",
+   "date": "2025-08",
+   "code": "WL38101",
+   "price": "¥2,860（約NT$572，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659728.jpg",
+   "size": "約85×125×25mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "化妝箱包",
+   "nameOrig": "バニティポーチ",
+   "date": "2025-08",
+   "code": "CA75201",
+   "price": "¥3,520（約NT$704，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": null,
+   "size": "約140×210×80mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "小包",
+   "nameOrig": "ポーチ",
+   "date": "2025-08",
+   "code": "CA75101",
+   "price": "¥2,200（約NT$440，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659726.jpg",
+   "size": "約140×180×70mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "吊飾娃娃",
+   "nameOrig": "ぶらさげ シュガーココムー",
+   "date": "2025-08",
+   "code": "MV31901",
+   "price": "¥1,980（約NT$396，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659734.jpg",
+   "size": "約115×70×70mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "壓克力鑰匙圈",
+   "nameOrig": "アクリルキーホルダー シュガーココムー",
+   "date": "2025-08",
+   "code": "AB35401",
+   "price": "¥935（約NT$187，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659730.jpg",
+   "size": "約57×43mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "未買",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "筆袋",
+   "nameOrig": "ペンポーチ",
+   "date": "2025-08",
+   "code": "PT20001",
+   "price": "¥1,650（約NT$330，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-candy_day/",
+   "img": "https://img.amiami.jp/images/product/main/253/GOODS-04659725.jpg",
+   "size": "約90×205×50mm",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "第三彈 蘿莉與波普的糖果日",
+   "purchase": ""
+  },
+  {
+   "name": "桌上時鐘",
+   "nameOrig": "スタンド時計（ネットショップ限定受注）",
+   "date": "2025-08",
+   "code": "未查到",
+   "price": "¥2,970（約NT$594，匯率0.20估計）",
+   "link": "http://sp.san-x.co.jp/news/info.php?seq=7886&site=s",
+   "img": "https://www.san-x.co.jp/uploads/old-assets/manage/archive/250821up_netshop_cocomu_01.jpg",
+   "size": "未查到",
+   "series": "第三彈 蘿莉與波普的糖果日",
+   "seriesOrig": "ローリーとポップのキャンディデイ",
+   "status": "沒興趣",
+   "tag": "網店限定",
+   "short": "桌上時鐘",
+   "purchase": ""
+  },
+  {
+   "name": "自選客製鑰匙圈",
+   "nameOrig": "えらんでコ カスタムキーホルダー",
+   "date": "2025-07",
+   "code": "AB33411",
+   "price": "¥1,045（約NT$209，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/release/25.06-06_ERANDECO.pdf",
+   "img": null,
+   "size": "主體約88×45×5mm",
+   "series": "自選小夥伴第3彈",
+   "seriesOrig": "えらんでコフレンズ第3弾",
+   "status": "未買",
+   "tag": "",
+   "short": "自選小夥伴第3彈",
+   "purchase": ""
+  },
+  {
+   "name": "緊緊抱抱絨毛公仔",
+   "nameOrig": "ぎゅーっとハグぬいぐるみ",
+   "date": "2025-04",
+   "code": "MV19401",
+   "price": "¥3,300（約NT$660，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000556.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/556/18631-556-0c724cbfe2f2816184e8052ae79d1626-3900x1483.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約300×140×180mm",
+   "series": "絨毛雜貨／掌心娃娃新品",
+   "seriesOrig": "ぬいぐるみ雑貨／てのり新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "絨毛雜貨／掌心娃娃新品",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛公仔",
+   "nameOrig": "ぬいぐるみ シュガーココムー",
+   "date": "2025-04",
+   "code": "MV19101",
+   "price": "¥2,090（約NT$418，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000556.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/556/18631-556-0e901ac72485a6b2ca0ee7fb32e2c614-3900x1840.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約180×100×90mm",
+   "series": "絨毛雜貨／掌心娃娃新品",
+   "seriesOrig": "ぬいぐるみ雑貨／てのり新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "絨毛雜貨／掌心娃娃新品",
+   "purchase": ""
+  },
+  {
+   "name": "吊飾娃娃（歡呼款）",
+   "nameOrig": "ぶらさげ シュガーココムー（わーい）",
+   "date": "2025-04",
+   "code": "MV18901",
+   "price": "¥1,760（約NT$352，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000556.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/556/18631-556-bc8feaebcd720829d2b678cd045fdbd9-1447x1688.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約115×70×60mm",
+   "series": "絨毛雜貨／掌心娃娃新品",
+   "seriesOrig": "ぬいぐるみ雑貨／てのり新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "絨毛雜貨／掌心娃娃新品",
+   "purchase": ""
+  },
+  {
+   "name": "掌心娃娃",
+   "nameOrig": "てのり シュガーココムー（合照圖）",
+   "date": "2025-04",
+   "code": "MV18301",
+   "price": "¥1,320（約NT$264，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000556.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/556/18631-556-d54bd8f14b5bff6f949aa5146919b438-3900x2103.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約65×60×85mm",
+   "series": "絨毛雜貨／掌心娃娃新品",
+   "seriesOrig": "ぬいぐるみ雑貨／てのり新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "絨毛雜貨／掌心娃娃新品",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛娃娃小包",
+   "nameOrig": "ぬいぐるみポーチ",
+   "date": "2025-04",
+   "code": "CA71501",
+   "price": "¥2,200（約NT$440，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000556.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/556/18631-556-20762c6aa8bd4eb16958c5daf2b00d33-3900x1505.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約140×130×45mm",
+   "series": "絨毛雜貨／掌心娃娃新品",
+   "seriesOrig": "ぬいぐるみ雑貨／てのり新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "絨毛雜貨／掌心娃娃新品",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛束口袋",
+   "nameOrig": "ぬいぐるみ巾着",
+   "date": "2025-04",
+   "code": "CA71601",
+   "price": "¥1,980（約NT$396，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000556.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/556/18631-556-fbec0bd590be5ce12aca2f89d7e2ef87-3900x1293.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+   "size": "約120×190×120mm",
+   "series": "絨毛雜貨／掌心娃娃新品",
+   "seriesOrig": "ぬいぐるみ雑貨／てのり新商品",
+   "status": "未買",
+   "tag": "",
+   "short": "絨毛雜貨／掌心娃娃新品",
+   "purchase": ""
+  },
+  {
+   "name": "睡睡抱枕娃娃",
+   "nameOrig": "すやすや抱きぐるみ",
+   "date": "2024-12",
+   "code": "MO95801",
+   "price": "¥4,180（約NT$836，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": null,
+   "size": "約235×200×300mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "依偎絨毛娃娃",
+   "nameOrig": "よりそい シュガーココムー",
+   "date": "2024-12",
+   "code": "MO95601",
+   "price": "¥2,200（約NT$440，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": "https://img.amiami.jp/images/product/main/244/GOODS-04560187.jpg",
+   "size": "約125×180×80mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "吊飾娃娃",
+   "nameOrig": "ぶらさげ シュガーココムー",
+   "date": "2024-12",
+   "code": "MO95401",
+   "price": "¥1,980（約NT$396，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": "https://img.amiami.jp/images/product/main/244/GOODS-04560185.jpg",
+   "size": "約110×75×60mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "掌心娃娃",
+   "nameOrig": "てのり シュガーココムー",
+   "date": "2024-12",
+   "code": "MV18201",
+   "price": "¥1,320（約NT$264，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": "https://img.amiami.jp/images/product/main/244/GOODS-04560180.jpg",
+   "size": "約100×60×60mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "托特包",
+   "nameOrig": "トートバッグ",
+   "date": "2024-12",
+   "code": "CA63701",
+   "price": "¥2,530（約NT$506，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": "https://img.amiami.jp/images/product/main/244/GOODS-04560179.jpg",
+   "size": "約370×350mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "小包",
+   "nameOrig": "ポーチ",
+   "date": "2024-12",
+   "code": "CA63601",
+   "price": "¥2,200（約NT$440，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": "https://img.amiami.jp/images/product/main/244/GOODS-04560178.jpg",
+   "size": "約100×140×80mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "附零錢包票卡夾",
+   "nameOrig": "コインケース付パスケース",
+   "date": "2024-12",
+   "code": "PB71501",
+   "price": "¥2,200（約NT$440，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": "https://img.amiami.jp/images/product/main/244/GOODS-04560177.jpg",
+   "size": "約130×80mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "扁平筆袋",
+   "nameOrig": "フラットペンポーチ",
+   "date": "2024-12",
+   "code": "PT17401",
+   "price": "¥1,078（約NT$216，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/ja/special/sugarcocomuu-campaign-sweet_memory_time/",
+   "img": "https://img.amiami.jp/images/product/main/244/GOODS-04560176.jpg",
+   "size": "約110×190×25mm",
+   "series": "第二彈 甜蜜回憶時光",
+   "seriesOrig": "スイートメモリータイム",
+   "status": "未買",
+   "tag": "",
+   "short": "第二彈 甜蜜回憶時光",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛公仔（M）",
+   "nameOrig": "ぬいぐるみ（M）",
+   "date": "2024-07",
+   "code": "MO65101",
+   "price": "¥4,180（約NT$836，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500771.jpg",
+   "size": "約335×210×220mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "未買",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛公仔",
+   "nameOrig": "ぬいぐるみ シュガーココムー",
+   "date": "2024-07",
+   "code": "MO64901",
+   "price": "¥2,090（約NT$418，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500769.jpg",
+   "size": "約165×120×115mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "未買",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "吊飾娃娃",
+   "nameOrig": "ぶらさげ シュガーココムー",
+   "date": "2024-07",
+   "code": "MO64701",
+   "price": "¥1,760（約NT$352，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500767.jpg",
+   "size": "約120×80×55mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "未買",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "絨毛徽章",
+   "nameOrig": "ぬいぐるみバッジ",
+   "date": "2024-07",
+   "code": "AB23801",
+   "price": "¥1,078（約NT$216，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500766.jpg",
+   "size": "約105×95mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "掌心娃娃（一般款）",
+   "nameOrig": "てのり シュガーココムー",
+   "date": "2024-07",
+   "code": "MO64601",
+   "price": "¥1,320（約NT$264，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500765.jpg",
+   "size": "約100×60×60mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "未買",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "掌心娃娃（坐姿）",
+   "nameOrig": "てのり シュガーココムー（座り）",
+   "date": "2024-07",
+   "code": "MO64601",
+   "price": "¥1,320（約NT$264，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500765.jpg",
+   "size": "約95×65×60mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "未買",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "小毛巾",
+   "nameOrig": "ミニタオル",
+   "date": "2024-07",
+   "code": "CM48301",
+   "price": "¥770（約NT$154，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500764.jpg",
+   "size": "約250×250mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "未買",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "有底束口袋",
+   "nameOrig": "マチ付巾着",
+   "date": "2024-07",
+   "code": "CA55501",
+   "price": "¥748（約NT$150，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500763.jpg",
+   "size": "約190×170×60mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "小包",
+   "nameOrig": "ポーチ",
+   "date": "2024-07",
+   "code": "CA55401",
+   "price": "¥1,760（約NT$352，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500762.jpg",
+   "size": "約165×130×45mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "未買",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "筆袋",
+   "nameOrig": "ペンポーチ",
+   "date": "2024-07",
+   "code": "PT16001",
+   "price": "¥1,980（約NT$396，匯率0.20估計）",
+   "link": "https://www.san-x.co.jp/blog/toretate/2024/06/20247.html",
+   "img": "https://img.amiami.jp/images/product/main/243/GOODS-04500761.jpg",
+   "size": "約205×90×50mm",
+   "series": "第一彈",
+   "seriesOrig": "シュガーココムー debut",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "第一彈",
+   "purchase": ""
+  },
+  {
+   "name": "壓克力立牌",
+   "nameOrig": "アクリルスタンド（全5種，未拆款）",
+   "date": "2024-07",
+   "code": "未查到",
+   "price": "未查到（扭蛋價未確認）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000454.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/454/18631-454-a08a501f2793dbef937167670ba4339d-3900x3900.png?format=jpeg&auto=webp&quality=85%2C75&width=1950&height=1350&fit=bounds",
+   "size": "未查到",
+   "series": "快閃店限定",
+   "seriesOrig": "あま〜い香りのふわふわスイートタイム POP-UP SHOP",
+   "status": "沒興趣",
+   "tag": "快閃限定",
+   "short": "壓克力立牌",
+   "purchase": ""
+  },
+  {
+   "name": "透明小包",
+   "nameOrig": "クリアポーチ",
+   "date": "2024-07",
+   "code": "未查到",
+   "price": "¥1,000（約NT$200，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000454.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/454/18631-454-495203741b2cbe23152ff5477e380e80-3900x3900.png?format=jpeg&auto=webp&quality=85%2C75&width=1950&height=1350&fit=bounds",
+   "size": "未查到",
+   "series": "快閃店限定",
+   "seriesOrig": "あま〜い香りのふわふわスイートタイム POP-UP SHOP",
+   "status": "沒興趣",
+   "tag": "快閃限定",
+   "short": "透明小包",
+   "purchase": ""
+  },
+  {
+   "name": "壓克力髮圈",
+   "nameOrig": "アクリルヘアゴム（全4種，未拆款）",
+   "date": "2024-07",
+   "code": "未查到",
+   "price": "¥650（約NT$130，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000454.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/454/18631-454-7c485284a30db5a82eb55042e0c8396a-3900x3900.png?format=jpeg&auto=webp&quality=85%2C75&width=1950&height=1350&fit=bounds",
+   "size": "未查到",
+   "series": "快閃店限定",
+   "seriesOrig": "あま〜い香りのふわふわスイートタイム POP-UP SHOP",
+   "status": "沒興趣",
+   "tag": "快閃限定",
+   "short": "壓克力髮圈",
+   "purchase": ""
+  },
+  {
+   "name": "棒棒糖",
+   "nameOrig": "棒付きキャンディ（全5種，未拆款）",
+   "date": "2024-07",
+   "code": "未查到",
+   "price": "¥648（約NT$130，匯率0.20估計）",
+   "link": "https://prtimes.jp/main/html/rd/p/000000454.000018631.html",
+   "img": "https://prcdn.freetls.fastly.net/release_image/18631/454/18631-454-30bb92a585a4799cc93a6d4bc4245255-3900x3900.png?format=jpeg&auto=webp&quality=85%2C75&width=1950&height=1350&fit=bounds",
+   "size": "未查到",
+   "series": "快閃店限定",
+   "seriesOrig": "あま〜い香りのふわふわスイートタイム POP-UP SHOP",
+   "status": "沒興趣",
+   "tag": "快閃限定",
+   "short": "棒棒糖",
+   "purchase": ""
+  }
+ ],
+ "cinna": [
+  {
+   "name": "大耳狗-海鹽拿鐵",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$550 TWD",
+   "link": "https://www.books.com.tw/products/N001783674",
+   "img": "https://im2.book.com.tw/image/getImage?i=https://www.books.com.tw/img/N00/178/36/N001783674_t_01.jpg&v=6768b278",
+   "size": "高約15.5cm",
+   "series": "三麗鷗家族拿鐵寶寶系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "拿鐵寶寶系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-淺藍精靈兔",
+   "nameOrig": "",
+   "date": "2025-02",
+   "code": "EAN 6936785434980",
+   "price": "NT$550 TWD",
+   "link": "https://www.eslite.com/product/10042143922682824216003",
+   "img": "https://s2.eslite.com/unsafe/fit-in/x900/s.eslite.com/b2b/newItem/2025/01/15/437_083716405_106_mainCoverImage1.jpg",
+   "size": "盒11.5x11.5x17cm",
+   "series": "三麗鷗家族精靈兔系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "精靈兔系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-灰熊裝條紋帽英倫風",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$550 TWD",
+   "link": "https://www.books.com.tw/products/N001823038",
+   "img": "https://im1.book.com.tw/image/getImage?i=https://www.books.com.tw/img/N00/182/30/N001823038.jpg&v=682d8f59k&w=348&h=348",
+   "size": "盒7.5x7.5x11.5cm",
+   "series": "三麗鷗英倫下午茶系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "英倫下午茶系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-逗逗小貓坐姿",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "EAN 6936785440738",
+   "price": "NT$470 TWD",
+   "link": "https://www.eslite.com/product/10042143922682943455000",
+   "img": "https://s2.eslite.com/unsafe/fit-in/x900/s.eslite.com/b2b/newItem/2025/07/14/437_142424563_431_mainCoverImage1.jpg",
+   "size": "11x9.5x17cm",
+   "series": "三麗鷗家族逗逗小貓系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "逗逗小貓系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-鑽石眼兔寶寶",
+   "nameOrig": "",
+   "date": "2025-10",
+   "code": "未查到",
+   "price": "NT$420 TWD",
+   "link": "https://www.books.com.tw/products/N001897818",
+   "img": "https://im2.book.com.tw/image/getImage?i=https://www.books.com.tw/img/N00/189/78/N001897818_t_01.jpg&v=69256caa",
+   "size": "9.5x9.5x12.5cm",
+   "series": "三麗鷗家族鑽石兔寶寶系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "鑽石兔寶寶系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-絨絨小熊單頭掛飾",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "EAN 6936785450478",
+   "price": "NT$370 TWD",
+   "link": "https://www.books.com.tw/products/N001892640",
+   "img": null,
+   "size": "高約7-9cm",
+   "series": "三麗鷗家族絨絨小熊系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "絨絨小熊系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-招財貓鈴鐺款",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "EAN 6936785462525",
+   "price": "NT$420 TWD",
+   "link": "https://www.eslite.com/product/10042143922683094567000",
+   "img": "https://s2.eslite.com/unsafe/fit-in/x900/s.eslite.com/b2b/newItem/2026/02/11/437_135344601_476_mainCoverImage1.jpg",
+   "size": "9x9x11.5cm（賣場另標H約15cm，衝突未決）",
+   "series": "三麗鷗家族招財貓系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "招財貓系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-藍色小熊睡衣baby",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "EAN 6936785467766",
+   "price": "NT$490 TWD",
+   "link": "https://www.eslite.com/product/10042143922683153768003",
+   "img": "https://s2.eslite.com/unsafe/fit-in/x900/s.eslite.com/b2b/newItem/2026/05/21/437_083910754_901_mainCoverImage1.jpg",
+   "size": "高約8cm",
+   "series": "三麗鷗家族小小熊星球系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "小小熊星球系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-白色小熊睡衣baby",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "EAN 6936785467766",
+   "price": "NT$490 TWD",
+   "link": "https://www.eslite.com/product/10042143922683153768003",
+   "img": null,
+   "size": "高約8cm",
+   "series": "三麗鷗家族小小熊星球系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "小小熊星球系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-紅草莓",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$420 TWD",
+   "link": "https://www.books.com.tw/products/N001935658",
+   "img": "https://im1.book.com.tw/image/getImage?i=https://www.books.com.tw/img/N00/193/56/N001935658.jpg&v=69e833ddk&w=348&h=348",
+   "size": "高約8cm",
+   "series": "三麗鷗家族甜甜草莓系列",
+   "seriesOrig": "TOPTOY",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "甜甜草莓系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-粉草莓",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$420 TWD",
+   "link": "https://www.books.com.tw/products/N001935658",
+   "img": null,
+   "size": "高約8cm",
+   "series": "三麗鷗家族甜甜草莓系列",
+   "seriesOrig": "TOPTOY",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "甜甜草莓系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-雪梨款（與布丁狗同盒同框）",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$720 TWD（單盒2隻）",
+   "link": "https://www.books.com.tw/products/N001911853",
+   "img": "https://im2.book.com.tw/image/getImage?i=https://www.books.com.tw/img/N00/191/18/N001911853.jpg&v=6979cc09k&w=348&h=348",
+   "size": "盒10x10x12cm，單隻尺寸未查到",
+   "series": "三麗鷗家族蔬果系列MINI",
+   "seriesOrig": "TOPTOY",
+   "status": "沒興趣",
+   "tag": "",
+   "short": "蔬果系列MINI",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-白貓／綿羊裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$460-470 TWD（賣場價）",
+   "link": "https://shopee.tw/%F0%9F%94%85%E3%80%90%E8%93%89%E6%98%95%E5%B0%8F%E8%88%96%E3%80%91%F0%9F%94%85TOPTOY-%E4%B8%89%E9%BA%97%E9%B7%97-%E5%A4%A7%E8%80%B3%E7%8B%97-%E5%8B%95%E7%89%A9%E6%B4%BE%E5%B0%8D%E7%B3%BB%E5%88%97-Cinnamoroll-%E6%AF%9B%E7%B5%A8%E7%8E%A9%E5%81%B6-%E8%A7%92%E8%89%B2%E6%89%AE%E6%BC%94-%E7%9B%B2%E7%9B%92-%E7%9B%92%E7%8E%A9-%E5%85%AC%E4%BB%94-i.36022623.54010294223",
+   "img": null,
+   "size": "高約10cm",
+   "series": "大耳狗動物派對系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "大耳狗動物派對系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-綠青蛙裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$460-470 TWD（賣場價）",
+   "link": null,
+   "img": null,
+   "size": "高約10cm",
+   "series": "大耳狗動物派對系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "大耳狗動物派對系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-粉兔裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$460-470 TWD（賣場價）",
+   "link": null,
+   "img": null,
+   "size": "高約10cm",
+   "series": "大耳狗動物派對系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "大耳狗動物派對系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-粉豬裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$460-470 TWD（賣場價）",
+   "link": null,
+   "img": null,
+   "size": "高約10cm",
+   "series": "大耳狗動物派對系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "大耳狗動物派對系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-藍老鼠裝（抱起司）",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$460-470 TWD（賣場價）",
+   "link": null,
+   "img": null,
+   "size": "高約10cm",
+   "series": "大耳狗動物派對系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "大耳狗動物派對系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-黃小雞裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$460-470 TWD（賣場價）",
+   "link": null,
+   "img": null,
+   "size": "高約10cm",
+   "series": "大耳狗動物派對系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "大耳狗動物派對系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-換好朋友裝扮（6常規+1隱藏，逐款名未查到，合併1行）",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "EAN 6936785481007",
+   "price": "NT$490 TWD",
+   "link": "https://www.eslite.com/product/10042143922683182899006",
+   "img": "https://s2.eslite.com/unsafe/fit-in/x900/s.eslite.com/b2b/newItem/2026/07/16/437_074305903_561_mainCoverImage1.jpg",
+   "size": "高約10cm",
+   "series": "大耳狗甜蜜朋友系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "大耳狗甜蜜朋友系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-彩色熊貓變裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "NT$490 TWD",
+   "link": "https://www.books.com.tw/products/N001959331",
+   "img": "https://im2.book.com.tw/image/getImage?i=https://www.books.com.tw/img/N00/195/93/N001959331.jpg&v=6a55bc4ek&w=528&h=528",
+   "size": "高約12cm",
+   "series": "三麗鷗家族彩色熊貓系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "彩色熊貓系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗-磁吸貼貼款",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "EAN 6936785488174",
+   "price": "NT$450 TWD",
+   "link": "https://www.eslite.com/product/10042143922683242012000",
+   "img": null,
+   "size": "高約9-11cm",
+   "series": "三麗鷗家族蜜語貼貼系列",
+   "seriesOrig": "TOPTOY",
+   "status": "未買",
+   "tag": "",
+   "short": "蜜語貼貼系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗棕熊斗篷裝（官方定位植絨轉臉，台灣賣家標搪膠毛絨）",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "¥49人民幣（中國零售頁標價）",
+   "link": "https://shopee.tw/miniso-名創優品-三麗鷗小斗篷-搪膠-毛絨-盲盒-公仔-掛件-大耳狗-庫洛米-帕恰狗-美樂蒂-凱蒂貓-雙子星-i.51539321.50201537526",
+   "img": null,
+   "size": "未查到",
+   "series": "小斗篷植絨轉臉（小斗篷換臉）",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "小斗篷植絨轉臉（小斗篷換臉）",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗天藍狐狸裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "¥99人民幣（賣家稱官價）",
+   "link": "https://shopee.tw/『預購』-10月-盒玩-名創優品-三麗鷗家族島嶼狐系列搪膠毛絨盲盒-三麗鷗-狐狸-盲盒-一中盒6入-i.11664018.44118250974",
+   "img": null,
+   "size": "約15cm（海外零售標3–4英吋，衝突未決）",
+   "series": "島嶼狐",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "島嶼狐",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗水豚裝配藍綠圍巾",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "¥99人民幣（賣家稱官價）",
+   "link": "https://sutekigifts.com/products/sanrio-chill-capybara-series-vinyl-plush-blind-box",
+   "img": null,
+   "size": "約15cm",
+   "series": "佛系水豚",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "佛系水豚",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗馬戲團長帽裝附小寵物吊飾",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "¥99人民幣（千島資料庫發售價）",
+   "link": "https://shopee.tw/�正品-MINISO-名創優品-三麗鷗-夢境巡遊搪膠毛絨盲盒-吊飾掛件-凱蒂貓美樂蒂酷洛米大耳狗布丁狗-i.274020295.45668870687",
+   "img": null,
+   "size": "8–10cm（台灣賣家另標約15cm，衝突未決）",
+   "series": "夢境巡遊",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "夢境巡遊",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗森林動物裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "MN251012（零售商所標型號）",
+   "price": "US$17.99美元（海外零售價）",
+   "link": "https://www.otakupopus.com/products/miniso-sanrio-forest-animal-vinyl-plush-pendant-blind-box",
+   "img": null,
+   "size": "約11–13cm",
+   "series": "森動系列",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "森動系列",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗萬聖糖果裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "¥99人民幣（賣家稱原價）",
+   "link": "https://shopee.tw/『現貨』盒玩-名創優品-三麗鷗家族糖果狂歡夜系列搪膠毛絨盲盒-毛絨-萬聖-庫洛米-盲盒-盒抽-i.11664018.42622449812",
+   "img": null,
+   "size": "未查到",
+   "series": "糖果狂歡夜",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "糖果狂歡夜",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗淺藍獨角獸裝彩虹尾",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "¥99人民幣（新聞報導門店售價）",
+   "link": "https://fevercos.com/products/miniso-x-sanrio-characters-dreamy-unicorn-series-vinyl-plush-pendant-blind-box",
+   "img": null,
+   "size": "未查到",
+   "series": "夢幻獨角獸",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "夢幻獨角獸",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗貓咪裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "£17.99英鎊（MINISO英國官方店）",
+   "link": "https://minisoshop.co.uk/hello-kitty-and-friends-hide-and-seek-collection-vinyl-plu",
+   "img": null,
+   "size": "9×8×12cm",
+   "series": "Hide and Seek（中文名未查到，海外系列）",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "Hide and Seek（中文名未查到，海外系列）",
+   "purchase": ""
+  },
+  {
+   "name": "大耳狗「Babe」街頭風裝",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "未查到",
+   "price": "¥79人民幣",
+   "link": "https://shopee.ph/MINISO-Sanrio-Family-Sweet-Cool-Street-Style-Blind-Box-Trendy-Vinyl-Plush-Gift-Pendant-i.1262175417.46765613663",
+   "img": null,
+   "size": "約12.5cm",
+   "series": "甜酷出街",
+   "seriesOrig": "名創優品 MINISO",
+   "status": "未買",
+   "tag": "",
+   "short": "甜酷出街",
+   "purchase": ""
+  },
+  {
+   "name": "隱藏款 Cinnamoroll×zZoton（同框）",
+   "nameOrig": "",
+   "date": "2025-09",
+   "code": "未查到",
+   "price": "NT$3,900 TWD／6入盒裝（單入通路約NT$480）",
+   "link": "https://www.books.com.tw/products/N001828897",
+   "img": "https://im2.book.com.tw/image/getImage?i=https://www.books.com.tw/img/N00/182/88/N001828897.jpg&v=684fcfb6k&w=348&h=348",
+   "size": "高約16–19cm",
+   "series": "三麗鷗友友聯萌",
+   "seriesOrig": "卓大王（Finding Unicorn）",
+   "status": "沒興趣",
+   "tag": "隱藏款",
+   "short": "友友聯萌",
+   "purchase": ""
+  },
+  {
+   "name": "淺藍毛絨裝大耳狗（另有特別版大耳狗，圖片為特別版凱蒂貓非大耳狗款圖）",
+   "nameOrig": "",
+   "date": "2025-08",
+   "code": "ME77908",
+   "price": "NT$620 TWD（博客來定價）",
+   "link": "https://www.books.com.tw/products/N001860992",
+   "img": null,
+   "size": "未查到",
+   "series": "三麗鷗悸動之藍",
+   "seriesOrig": "MOETCH萌趣",
+   "status": "未買",
+   "tag": "",
+   "short": "悸動之藍",
+   "purchase": ""
+  },
+  {
+   "name": "毛絨小斗篷＋格紋蝴蝶結大耳狗",
+   "nameOrig": "",
+   "date": "未查到",
+   "code": "ME03046",
+   "price": "NT$500 TWD（momo促銷價）",
+   "link": "https://www.momoshop.com.tw/product/15736308",
+   "img": "https://i2.momoshop.com.tw/1790218819/goodsimg/0015/736/308/15736308_R_m.webp",
+   "size": "未查到（包裝12.5×16.5×8.5cm）",
+   "series": "三麗鷗絨絨格調",
+   "seriesOrig": "MOETCH萌趣",
+   "status": "未買",
+   "tag": "",
+   "short": "絨絨格調",
+   "purchase": ""
+  }
+ ]
+};
+const CHARS = {
+  sugar:{label:'蓬蓬兔', sub:'Sugarcocomuu', introTitle:'蓬蓬兔 Sugarcocomuu',
+    intro:'San-X 角色，糖果做的棉花糖兔子，愛撒嬌，在小鎮邊緣的甜點店幫忙，喜歡被輕輕摸和抱，討厭風和潮濕；2024 年推出。這裡收蓬蓬兔本人與團體款的官方周邊。'},
+  cinna:{label:'大耳狗', sub:'Cinnamoroll', introTitle:'大耳狗 Cinnamoroll',
+    intro:'三麗鷗角色 Cinnamoroll，2001 年出道的大耳狗。這裡只收搪膠臉＋毛絨的盲盒吊飾款（TOPTOY、名創優品等授權系列），不含其他周邊。'}
+};
+const FILTERS = ['全部','已買','未買','沒興趣'];
+let curChar = 'sugar', curFilter = '全部', query = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stClass = s => s === '已買' ? 'st-bought' : s === '沒興趣' ? 'st-skip' : 'st-want';
+
+function counts(items){
+  const c = {'已買':0,'未買':0,'沒興趣':0};
+  items.forEach(i => c[i.status]++);
+  return c;
+}
+function renderTabs(){
+  $('tabs').innerHTML = Object.entries(CHARS).map(([k,v]) =>
+    `<button class="tab${k===curChar?' on':''}" data-char="${k}">${v.label}<small>${v.sub}・${DATA[k].length} 件</small></button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    curChar = b.dataset.char; curFilter = '全部'; query = ''; $('search').value = '';
+    $('intro').classList.remove('open'); $('introBtn').setAttribute('aria-expanded','false');
+    render();
+  });
+}
+function renderIntro(){
+  $('introTitle').textContent = '角色介紹｜' + CHARS[curChar].introTitle;
+  $('introBody').textContent = CHARS[curChar].intro;
+}
+function renderFilters(){
+  const c = counts(DATA[curChar]);
+  const n = f => f === '全部' ? DATA[curChar].length : c[f];
+  $('filters').innerHTML = FILTERS.map(f =>
+    `<button class="chip${f===curFilter?' on':''}" data-f="${f}">${f} ${n(f)}</button>`).join('');
+  $('filters').querySelectorAll('.chip').forEach(b => b.onclick = () => { curFilter = b.dataset.f; render(); });
+  $('countline').textContent = `共 ${DATA[curChar].length} 件：已買 ${c['已買']}・未買 ${c['未買']}・沒興趣 ${c['沒興趣']}` +
+    (curFilter === '全部' ? '（全部不顯示沒興趣）' : '');
+}
+function visible(){
+  return DATA[curChar].filter(i => {
+    if (curFilter === '全部' && i.status === '沒興趣') return false;
+    if (curFilter !== '全部' && i.status !== curFilter) return false;
+    if (query){
+      const hay = [i.code, i.name, i.nameOrig, i.series, i.seriesOrig].join(' ').toLowerCase();
+      if (!hay.includes(query.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+function thumbHTML(i){
+  const ph = `<div class="ph"><span class="code">${esc(i.code !== '未查到' ? i.code : i.short)}</span><span class="nm">${esc(i.name)}</span></div>`;
+  if (!i.img) return ph;
+  return ph + `<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+}
+function renderGrid(){
+  const list = visible();
+  if (!list.length){
+    $('grid').innerHTML = `<div class="empty">找不到符合的收藏。<br>沒興趣的項目要在「沒興趣」分類裡找喔。</div>`;
+    return;
+  }
+  $('grid').innerHTML = list.map(i => {
+    const idx = DATA[curChar].indexOf(i);
+    const below = i.code !== '未查到' ? i.code : i.short;
+    return `<button class="card${i.status==='已買'?'':' grey'}" data-idx="${idx}" aria-label="${esc(i.name)}">
+      <div class="thumb">
+        <span class="status ${stClass(i.status)}">${i.status}</span>
+        ${i.tag ? `<span class="ltag">${esc(i.tag)}</span>` : ''}
+        ${thumbHTML(i)}
+      </div>
+      <div class="meta">${esc(i.date)}<br><span class="code">${esc(below)}</span></div>
+    </button>`;
+  }).join('');
+  $('grid').querySelectorAll('.card').forEach(b => b.onclick = () => openDetail(DATA[curChar][+b.dataset.idx]));
+}
+function row(label, valueHTML){ return `<div class="row"><dt>${label}</dt><dd>${valueHTML}</dd></div>`; }
+function openDetail(i){
+  const seriesSmall = i.seriesOrig && i.seriesOrig !== i.series ? `<small>${esc(i.seriesOrig)}</small>` : '';
+  $('sheet').innerHTML = `
+    <button class="close" id="closeBtn" aria-label="關閉">✕</button>
+    <div class="dimg">
+      <span class="status ${stClass(i.status)}">${i.status}</span>
+      ${i.tag ? `<span class="ltag">${esc(i.tag)}</span>` : ''}
+      ${thumbHTML(i)}
+    </div>
+    <h2 class="dname">${esc(i.name)}</h2>
+    ${i.nameOrig ? `<div class="dorig">${esc(i.nameOrig)}</div>` : ''}
+    <dl class="rows">
+      ${row('狀態', `<span class="pill ${stClass(i.status)}">${i.status}</span>`)}
+      ${row('發售年月', esc(i.date))}
+      ${row('官方編號', esc(i.code))}
+      ${row('系列', esc(i.series) + seriesSmall)}
+      ${row('定價', esc(i.price))}
+      ${row('尺寸', esc(i.size))}
+      ${i.purchase ? row('購入價', esc(i.purchase)) : ''}
+      ${i.tag ? row('限定', esc(i.tag)) : ''}
+    </dl>
+    ${i.link ? `<a class="linkbtn" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">官方／商品連結</a>` : ''}`;
+  $('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  $('closeBtn').onclick = closeDetail;
+}
+function closeDetail(){
+  $('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeDetail(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+$('introBtn').onclick = () => {
+  const open = $('intro').classList.toggle('open');
+  $('introBtn').setAttribute('aria-expanded', open);
+};
+$('search').addEventListener('input', e => { query = e.target.value.trim(); renderGrid(); });
+function render(){ renderTabs(); renderIntro(); renderFilters(); renderGrid(); }
+render();
+</script>
+</body>
+</html>

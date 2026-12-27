@@ -299,8 +299,9 @@ function closeDetail(){
   $('overlay').classList.remove('open');
   document.body.style.overflow = '';
 }
-$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeDetail(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+function isEditing(){ return !!document.querySelector('.editbox'); }
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay') && !isEditing()) closeDetail(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !isEditing()) closeDetail(); });
 $('introBtn').onclick = () => {
   const open = $('intro').classList.toggle('open');
   $('introBtn').setAttribute('aria-expanded', open);

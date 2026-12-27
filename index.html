@@ -103,6 +103,13 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-
 .minibtn{height:26px;padding:0 10px;font-size:11.5px;border:1px solid var(--line);background:#fff0f5;color:#c2255c;border-radius:999px;cursor:pointer}
 .editactions{position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:7px 0 2px;margin-top:10px;display:flex;gap:6px}
 .editbox input,.editbox select,.editbox textarea{width:100%;padding:7px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13.5px;background:#fff}
+.editgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 8px}
+.editgrid .f{min-width:0}
+.editgrid .f.w2{grid-column:span 2}
+.editgrid .f.w3{grid-column:span 3}
+.editgrid label{margin:4px 0 2px}
+.editbtn{float:right;border:1.5px solid var(--pink);background:#fff;color:#d14d82;border-radius:999px;height:26px;padding:0 12px;font-size:12px;font-weight:700;cursor:pointer;margin-right:6px}
+@media(max-width:420px){.editgrid{grid-template-columns:repeat(2,1fr)}.editgrid .f.w3{grid-column:span 2}}
 .savebtn{flex:2;border:0;background:var(--pink);color:#fff;border-radius:10px;height:34px;font-size:13px;font-weight:800;cursor:pointer}
 .delbtn{flex:1;border:1px solid #e5a3a3;background:#fff;color:#c0392b;border-radius:10px;height:34px;font-size:13px;cursor:pointer}
 </style>
@@ -118,8 +125,8 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-
 <div class="searchrow">
 <input class="search" id="search" type="search" placeholder="搜尋編號／名稱／系列" aria-label="搜尋編號、名稱或系列">
 <select class="sortsel" id="sortSel" aria-label="排序">
+<option value="default">排序：預設（不自動排）</option>
 <option value="catbrand">排序：同類別・品牌</option>
-<option value="default">排序：預設／自訂</option>
 <option value="name">排序：名稱</option>
 <option value="dateDesc">排序：發售日新→舊</option>
 <option value="dateAsc">排序：發售日舊→新</option>
@@ -162,8 +169,8 @@ const CHARS = {
 };
 const FILTERS = ['全部','已買','未買','沒興趣'];
 let curChar = 'sugar', curFilter = '全部', query = '';
-let curSort = 'catbrand';
-try{ curSort = localStorage.getItem('collectionSort') || 'catbrand'; }catch(e){}
+let curSort = 'default';
+try{ const _s=localStorage.getItem('collectionSort'); if(_s && _s!=='catbrand') curSort=_s; }catch(e){}
 const priceNum = i => { const m = String(i.price||'').replace(/,/g,'').match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : -1; };
 const brandKey = i => String(i.name||'').replace(/^[\s【\[（(]+/,'');
 function sortList(list){
@@ -252,7 +259,7 @@ function renderGrid(){
   $('grid').querySelectorAll('.card').forEach(b => b.onclick = () => openDetail(DATA[curChar][+b.dataset.idx]));
 }
 function row(label, valueHTML){ return `<div class="row"><dt>${label}</dt><dd>${valueHTML}</dd></div>`; }
-function openDetail(i){
+function openDetail(i, startEdit){
   const seriesSmall = i.seriesOrig && i.seriesOrig !== i.series ? `<small>${esc(i.seriesOrig)}</small>` : '';
   $('sheet').innerHTML = `
     <button class="close" id="closeBtn" aria-label="關閉">✕</button>
@@ -265,13 +272,13 @@ function openDetail(i){
     ${i.nameOrig ? `<div class="dorig">${esc(i.nameOrig)}</div>` : ''}
     <dl class="rows">
       ${row('狀態', `<span class="pill ${stClass(i.status)}">${i.status}</span>`)}
-      ${row('品牌', esc(i.brand||'未明'))}
-      ${row('類別', esc(i.category||''))}
-      ${row('系列（產品類型）', esc(i.series) + seriesSmall)}
+      ${i.brand && i.brand!=='未明' ? row('品牌', esc(i.brand)) : ''}
+      ${i.category ? row('類別', esc(i.category)) : ''}
+      ${i.series ? row('系列（產品類型）', esc(i.series) + seriesSmall) : ''}
       ${i.date && i.date!==i.category ? row('發售年月', esc(i.date)) : ''}
       ${i.code && i.code!==i.category ? row('官方編號', esc(i.code)) : ''}
-      ${row('定價', esc(i.price))}
-      ${row('尺寸', esc(i.size))}
+      ${i.price ? row('定價', esc(i.price)) : ''}
+      ${i.size ? row('尺寸', esc(i.size)) : ''}
       ${i.purchase ? row('購入價', esc(i.purchase)) : ''}
       ${i.tag ? row('限定', esc(i.tag)) : ''}
     </dl>
@@ -280,7 +287,7 @@ function openDetail(i){
     ${i.link ? `<a class="linkbtn" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">官方／商品連結</a>` : ''}`;
   $('overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  $('closeBtn').onclick = closeDetail; if(window.renderEdit) window.renderEdit(i);
+  $('closeBtn').onclick = closeDetail; if(window.renderEdit) window.renderEdit(i, startEdit);
 }
 function closeDetail(){
   $('overlay').classList.remove('open');
@@ -359,9 +366,18 @@ onAuthStateChanged(auth,u=>{
   $id('addBtn').hidden=!u;
 });
 $id('authBtn').onclick=async()=>{ try{ user?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ alert('登入失敗：'+e.message); } };
-window.renderEdit=function(i){
+window.renderEdit=function(i, startEdit){
   const area=$id('editArea'); if(!area) return;
-  if(!user){ area.innerHTML='<p style="color:var(--muted);font-size:12px">登入後可編輯狀態、網友評價、價格與圖片。</p>'; return; }
+  if(!user){ area.innerHTML=''; return; }
+  if(!startEdit){
+    const sheet=$id('sheet');
+    if(sheet && !sheet.querySelector('.editbtn')){
+      const b=document.createElement('button'); b.className='editbtn'; b.textContent='編輯';
+      b.onclick=()=>window.renderEdit(i,true);
+      sheet.insertBefore(b, sheet.children[1]||null);
+    }
+    area.innerHTML=''; return;
+  }
   // 圖片上傳按鈕固定在詳情圖右下，不用下滑
   const dimg=document.querySelector('.dimg');
   if(dimg && !dimg.querySelector('.uploadbtn')){
@@ -385,15 +401,17 @@ window.renderEdit=function(i){
       <button class="minibtn" id="e_down" type="button">↓ 下移</button>
       ${i.img?'<button class="minibtn" id="e_noimg" type="button">移除圖片</button>':''}
     </div>
-    <label>名稱</label><input id="e_name" value="${esc(i.name)}">
-    <label>品牌</label><input id="e_brand" value="${esc(i.brand||'')}">
-    <label>類別</label><input id="e_category" value="${esc(i.category||'')}">
-    <label>系列（產品類型）</label><input id="e_series" value="${esc(i.series||'')}">
-    <label>狀態</label><select id="e_status">${['未買','已買','沒興趣'].map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select>
-    <label>網友評價</label><textarea id="e_review" rows="3">${esc(i.review||'')}</textarea>
-    <label>被推薦次數</label><input id="e_count" value="${esc(i.count||'')}">
-    <label>定價</label><input id="e_price" value="${esc(i.price||'')}">
-    <label>購入價</label><input id="e_purchase" value="${esc(i.purchase||'')}">
+    <div class="editgrid">
+    <div class="f w3"><label>名稱</label><input id="e_name" value="${esc(i.name)}"></div>
+    <div class="f"><label>品牌</label><input id="e_brand" value="${esc(i.brand||'')}"></div>
+    <div class="f"><label>類別</label><input id="e_category" value="${esc(i.category||'')}"></div>
+    <div class="f"><label>狀態</label><select id="e_status">${['未買','已買','沒興趣'].map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="f w2"><label>系列（產品類型）</label><input id="e_series" value="${esc(i.series||'')}"></div>
+    <div class="f"><label>被推薦次數</label><input id="e_count" value="${esc(i.count||'')}"></div>
+    <div class="f"><label>定價</label><input id="e_price" value="${esc(i.price||'')}"></div>
+    <div class="f"><label>購入價</label><input id="e_purchase" value="${esc(i.purchase||'')}"></div>
+    <div class="f w3"><label>網友評價</label><textarea id="e_review" rows="3">${esc(i.review||'')}</textarea></div>
+    </div>
     <div class="editactions"><button class="delbtn" id="e_del">刪除</button><button class="savebtn" id="e_save">儲存到雲端</button></div></div>`;
   const move=async dir=>{
     const list=DATA[curChar];
@@ -436,7 +454,7 @@ $id('addBtn').onclick=async()=>{
   const id=curChar+'-new-'+Date.now();
   const item={id,isNew:true,char:curChar,name,review,status:'未買',brand:'',category:CHARS[curChar].label,series:'',short:'',code:'',date:'',price:'',purchase:'',count:'',img:'',link:'',size:'',tag:'',nameOrig:'',seriesOrig:''};
   item.order=Math.min(0,...DATA[curChar].map(x=>typeof x.order==='number'?x.order:0))-10;
-  try{ await setDoc(doc(db,"collectionEdits",id),item); DATA[curChar].unshift(item); render(); openDetail(item); toast('已新增，可直接上傳圖片'); }
+  try{ await setDoc(doc(db,"collectionEdits",id),item); DATA[curChar].unshift(item); render(); openDetail(item,true); toast('已新增，可直接上傳圖片'); }
   catch(e){ alert('新增失敗：'+e.message); }
 };
 loadEdits();

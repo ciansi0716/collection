@@ -295,14 +295,7 @@ function renderGrid(){
       <div class="meta">${esc(i.date)}<br><span class="code">${esc(below)}</span></div>
     </div>`;
   };
-  if (curChar === 'shopping' && curSub === '全部'){
-    $('grid').innerHTML = SUBCATS.map(cat => {
-      const items = list.filter(i => subcat(i) === cat);
-      return items.length ? `<div class="sechead">${cat}<small>${items.length} 件</small></div>` + items.map(cardHTML).join('') : '';
-    }).join('');
-  } else {
-    $('grid').innerHTML = list.map(cardHTML).join('');
-  }
+  $('grid').innerHTML = list.map(cardHTML).join('');
   $('grid').querySelectorAll('.card').forEach(b => b.onclick = () => openDetail(DATA[curChar][+b.dataset.idx]));
 }
 function row(label, valueHTML){ return `<div class="row"><dt>${label}</dt><dd>${valueHTML}</dd></div>`; }

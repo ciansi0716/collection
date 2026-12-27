@@ -176,6 +176,7 @@ const FILTERS = ['全部','已買','未買','沒興趣'];
 let curChar = 'sugar', curFilter = '全部', curSub = '全部', query = '';
 const SUBCATS = ['腮紅','遮瑕','唇彩','眼影','眼妝','粉底氣墊','定妝','打亮修容','刷具工具','保養','身體','髮品','隱眼','穿搭','生活','食品','其他'];
 function subcat(i){
+  if (SUBCATS.includes(i.category)) return i.category;
   const t = (i.series||'') + ' ' + (i.name||'');
   const has = (...ks) => ks.some(k => t.includes(k));
   if (has('隱形眼鏡','隱眼','眼藥水','裝著液','濕潤液')) return '隱眼';
@@ -450,6 +451,9 @@ window.renderEdit=function(i, startEdit){
       }catch(err){ alert('圖片上傳失敗：'+err.message); lab.textContent='📷 上傳更換圖片'; }
     };
   }
+  const catField = curChar==='shopping'
+    ? `<div class="f"><label>分類</label><select id="e_category" aria-label="分類">${SUBCATS.map(x=>`<option value="${x}" ${x===subcat(i)?'selected':''}>${x}</option>`).join('')}</select></div>`
+    : `<div class="f"><label>類別</label><input id="e_category" value="${esc(i.category||'')}"></div>`;
   area.innerHTML=`<div class="editbox"><b>編輯（登入中，存到雲端）</b>
     <div class="minirow">
       <button class="minibtn" id="e_top" type="button">⬆ 置頂</button>
@@ -460,7 +464,7 @@ window.renderEdit=function(i, startEdit){
     <div class="editgrid">
     <div class="f w3"><label>名稱</label><input id="e_name" value="${esc(i.name)}"></div>
     <div class="f"><label>品牌</label><input id="e_brand" value="${esc(i.brand||'')}"></div>
-    <div class="f"><label>類別</label><input id="e_category" value="${esc(i.category||'')}"></div>
+    ${catField}
     <div class="f"><label>狀態</label><select id="e_status">${['未買','已買','沒興趣'].map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select></div>
     <div class="f w2"><label>系列（產品類型）</label><input id="e_series" value="${esc(i.series||'')}"></div>
     <div class="f"><label>被推薦次數</label><input id="e_count" value="${esc(i.count||'')}"></div>
@@ -494,7 +498,7 @@ window.renderEdit=function(i, startEdit){
     try{ await savePatch(i,{img:'',updatedAt:Date.now()}); render(); openDetail(i); toast('圖片已移除'); }catch(e){ alert('移除失敗：'+e.message); } };
   $id('e_save').onclick=async()=>{
     const patch={name:$id('e_name').value,brand:$id('e_brand').value,category:$id('e_category').value,series:$id('e_series').value,status:$id('e_status').value,review:$id('e_review').value,count:$id('e_count').value,price:$id('e_price').value,purchase:$id('e_purchase').value,updatedAt:Date.now(),editor:user.email||''};
-    try{ await savePatch(i,patch); render(); openDetail(i); toast('已儲存，公開站同步完成 ✓'); }
+    try{ await savePatch(i,patch); render(); openDetail(i); toast(curChar==='shopping' ? ('已儲存到「'+patch.category+'」區，公開站同步完成 ✓') : '已儲存，公開站同步完成 ✓'); }
     catch(e){ alert('儲存失敗：'+e.message); }
   };
   $id('e_del').onclick=async()=>{

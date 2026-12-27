@@ -324,18 +324,10 @@ const firebaseConfig = {
     messagingSenderId: "951060497354",
     appId: "1:951060497354:web:68f52626b13cc051870533"
 };
-// Google 登入用已授權 ciansi0716.github.io 的 anime-list-public 專案；
-// anime-tracker-1ecb9 未設定 Auth 授權網域，直接登入會失敗。編輯資料仍存原專案 collectionEdits。
-const authConfig = {
-    apiKey: "AIzaSyDHZrc1M3ToUrlmwdDomaSaI-qtp-Q26W4",
-    authDomain: "anime-list-public.firebaseapp.com",
-    projectId: "anime-list-public",
-    storageBucket: "anime-list-public.firebasestorage.app",
-    messagingSenderId: "103144977690",
-    appId: "1:103144977690:web:682a319180574c4eb4a8a3"
-};
-const app=initializeApp(firebaseConfig), auth=getAuth(initializeApp(authConfig,"collectionAuth")), db=getFirestore(app);
-let user=null;
+// Google 登入與編輯資料同用 anime-tracker-1ecb9，Firestore 規則以此專案 token 驗證寫入者。
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const EDITOR_EMAIL="rita99866@gmail.com";
+let user=null, rawUser=null;
 function toast(msg){ const t=$id('toast'); if(!t) return; t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2200); }
 async function compressImage(file){
   const bmp = await createImageBitmap(file).catch(()=>null);
@@ -366,13 +358,14 @@ async function loadEdits(){
   }catch(err){ console.warn('loadEdits',err); }
 }
 onAuthStateChanged(auth,u=>{
-  user=u;
-  $id('authState').textContent=u?('已登入：'+(u.displayName||u.email)):'公開瀏覽中';
+  rawUser=u;
+  user=(u && u.email===EDITOR_EMAIL)?u:null;
+  $id('authState').textContent=user?('已登入：'+(u.displayName||u.email)):(u?'此帳號無編輯權限':'公開瀏覽中');
   $id('authBtn').textContent=u?'登出':'Google 登入編輯';
-  $id('addBtn').hidden=!u;
-  window.__canEdit=!!u; render();
+  $id('addBtn').hidden=!user;
+  window.__canEdit=!!user; render();
 });
-$id('authBtn').onclick=async()=>{ try{ user?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ alert('登入失敗：'+e.message); } };
+$id('authBtn').onclick=async()=>{ try{ rawUser?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ alert('登入失敗：'+e.message); } };
 window.__setStatus=async(ev,idx,val)=>{
   ev.stopPropagation(); if(!user) return;
   const i=DATA[curChar][idx]; if(!i || i.status===val) return;

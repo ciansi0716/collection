@@ -18,31 +18,34 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
-body{max-width:880px;margin:0 auto;padding:0 12px 40px}
-header{padding:22px 4px 6px;text-align:center}
-h1{margin:0;font-size:26px;letter-spacing:.18em;color:#d14d82}
-.sub{margin:6px 0 0;font-size:13px;color:var(--muted)}
-.tabs{display:flex;gap:8px;margin:16px 0 10px}
-.tab{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:14px;
-  padding:10px 4px;font-size:16px;font-weight:700;color:var(--muted);cursor:pointer}
-.tab small{display:block;font-size:11px;font-weight:400;margin-top:2px}
+body{max-width:880px;margin:0 auto;padding:0 10px 28px}
+header{padding:10px 4px 2px;text-align:center}
+h1{margin:0;font-size:20px;letter-spacing:.18em;color:#d14d82}
+.sub{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:40;background:var(--bg);padding:6px 0 4px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:6px;margin-bottom:6px}
+.sortsel{flex:0 0 auto;max-width:42%;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:0 8px;height:30px;font-size:12px;color:var(--ink);outline:none}
+.tabs{display:flex;gap:6px;margin:0 0 6px}
+.tab{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+  padding:5px 4px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;height:30px}
+.tab small{font-size:10px;font-weight:400;margin-left:4px}
 .tab.on{border-color:var(--pink);color:#d14d82;background:var(--pink-soft)}
-.intro{border:1px solid var(--line);background:var(--card);border-radius:14px;margin-bottom:12px}
-.intro button{width:100%;text-align:left;background:none;border:0;padding:11px 14px;
-  font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between}
+.intro{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:8px 0}
+.intro button{width:100%;text-align:left;background:none;border:0;padding:7px 12px;
+  font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between}
 .intro .body{display:none;padding:0 14px 13px;font-size:14px;line-height:1.75;color:#7a5c6a}
 .intro.open .body{display:block}
 .intro .arrow{color:var(--pink);transition:transform .2s}
 .intro.open .arrow{transform:rotate(180deg)}
-.search{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
-  padding:11px 14px;font-size:15px;color:var(--ink);outline:none;margin-bottom:10px}
+.search{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;background:var(--card);
+  padding:0 12px;height:30px;font-size:13px;color:var(--ink);outline:none}
 .search:focus{border-color:var(--pink)}
-.filters{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.filters{display:flex;gap:5px;margin-bottom:2px;flex-wrap:wrap}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
-  padding:6px 14px;font-size:14px;color:var(--muted);cursor:pointer}
+  padding:2px 10px;height:24px;font-size:12px;color:var(--muted);cursor:pointer}
 .chip.on{border-color:var(--pink);background:var(--pink);color:#fff;font-weight:700}
-.countline{font-size:12.5px;color:var(--muted);margin:4px 2px 10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.countline{font-size:11px;color:var(--muted);margin:3px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:800px){.grid{grid-template-columns:repeat(5,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
@@ -70,14 +73,16 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-
 .overlay{position:fixed;inset:0;background:rgba(80,40,58,.45);display:none;z-index:50;
   align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;
-  border-radius:20px 20px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:94dvh;overflow-y:auto;
+  border-radius:18px 18px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 @media(min-width:560px){.overlay{align-items:center}.sheet{border-radius:20px}}
-.sheet .close{float:right;border:0;background:var(--pink-soft);color:#d14d82;width:32px;height:32px;
+.sheet .close{float:right;border:0;background:var(--pink-soft);color:#d14d82;width:26px;height:26px;
   border-radius:50%;font-size:16px;cursor:pointer}
-.dimg{position:relative;aspect-ratio:4/3;background:#fff2f6;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.dimg{position:relative;aspect-ratio:16/10;max-height:36dvh;background:#fff2f6;border-radius:12px;overflow:hidden;margin-bottom:8px}
+.uploadbtn{position:absolute;right:6px;bottom:6px;z-index:3;height:26px;padding:0 10px;font-size:11px;font-weight:700;border:0;border-radius:999px;background:rgba(209,77,130,.94);color:#fff;cursor:pointer;display:inline-flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:rgba(60,30,45,.92);color:#fff;font-size:13px;padding:8px 16px;border-radius:999px;display:none}
 .dimg img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:#fff;display:block}
-.dname{font-size:19px;font-weight:800;margin:0 36px 2px 0;line-height:1.4}
+.dname{font-size:17px;font-weight:800;margin:0 36px 2px 0;line-height:1.4}
 .dorig{font-size:12.5px;color:var(--muted);margin-bottom:10px}
 .rows{border-top:1px solid var(--line)}
 .row{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
@@ -85,18 +90,21 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-
 .row dd{margin:0;flex:1;line-height:1.55;word-break:break-word}
 .row dd small{display:block;color:var(--muted);font-size:12px}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
-.linkbtn{display:block;text-align:center;margin-top:14px;background:var(--pink);color:#fff;
-  text-decoration:none;font-weight:700;padding:12px;border-radius:12px;font-size:15px}
+.linkbtn{display:block;text-align:center;margin-top:10px;background:#fff;color:#d14d82;border:1.5px solid var(--pink);
+  text-decoration:none;font-weight:700;padding:7px;border-radius:10px;font-size:13px}
 
-.authbar{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
-.authbtn{border:1.5px solid var(--pink);background:#fff;color:#d14d82;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.authbar{display:flex;gap:5px;justify-content:center;align-items:center;margin-top:5px;font-size:11px;color:var(--muted)}
+.authbtn{border:1.5px solid var(--pink);background:#fff;color:#d14d82;border-radius:999px;padding:0 10px;height:26px;font-size:11.5px;font-weight:700;cursor:pointer}
 .review{background:#fff5f8;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;text-align:left;line-height:1.6}
 .review b{color:#d14d82}
 .editbox{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;text-align:left}
-.editbox label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
-.editbox input,.editbox select,.editbox textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.savebtn{width:100%;margin-top:14px;border:0;background:var(--pink);color:#fff;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
-.delbtn{width:100%;margin-top:8px;border:1px solid #e5a3a3;background:#fff;color:#c0392b;border-radius:12px;padding:10px;cursor:pointer}
+.editbox label{display:block;font-size:12px;font-weight:700;margin:8px 0 3px}
+.minirow{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.minibtn{height:26px;padding:0 10px;font-size:11.5px;border:1px solid var(--line);background:#fff0f5;color:#c2255c;border-radius:999px;cursor:pointer}
+.editactions{position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:7px 0 2px;margin-top:10px;display:flex;gap:6px}
+.editbox input,.editbox select,.editbox textarea{width:100%;padding:7px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13.5px;background:#fff}
+.savebtn{flex:2;border:0;background:var(--pink);color:#fff;border-radius:10px;height:34px;font-size:13px;font-weight:800;cursor:pointer}
+.delbtn{flex:1;border:1px solid #e5a3a3;background:#fff;color:#c0392b;border-radius:10px;height:34px;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -105,16 +113,31 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-
   <p class="sub">蓬蓬兔・大耳狗・購物 公開圖鑑</p><div class="authbar"><span id="authState">公開瀏覽中</span><button id="authBtn" class="authbtn">Google 登入編輯</button><button id="addBtn" class="authbtn" hidden>＋新增</button></div>
 </header>
 
+<div class="toolbar">
 <nav class="tabs" id="tabs" aria-label="切換角色"></nav>
+<div class="searchrow">
+<input class="search" id="search" type="search" placeholder="搜尋編號／名稱／系列" aria-label="搜尋編號、名稱或系列">
+<select class="sortsel" id="sortSel" aria-label="排序">
+<option value="catbrand">排序：同類別・品牌</option>
+<option value="default">排序：預設／自訂</option>
+<option value="name">排序：名稱</option>
+<option value="dateDesc">排序：發售日新→舊</option>
+<option value="dateAsc">排序：發售日舊→新</option>
+<option value="countDesc">排序：被推薦次數多→少</option>
+<option value="priceDesc">排序：定價高→低</option>
+<option value="priceAsc">排序：定價低→高</option>
+<option value="status">排序：狀態</option>
+</select>
+</div>
+<div class="filters" id="filters" aria-label="狀態篩選"></div>
+</div>
 
 <section class="intro" id="intro">
   <button id="introBtn" aria-expanded="false"><span id="introTitle">角色介紹</span><span class="arrow">▾</span></button>
   <div class="body" id="introBody"></div>
 </section>
-
-<input class="search" id="search" type="search" placeholder="搜尋編號／名稱／系列" aria-label="搜尋編號、名稱或系列">
-<div class="filters" id="filters" aria-label="狀態篩選"></div>
 <p class="countline" id="countline"></p>
+<div class="toast" id="toast"></div>
 <main class="grid" id="grid"></main>
 
 <footer>
@@ -139,6 +162,28 @@ const CHARS = {
 };
 const FILTERS = ['全部','已買','未買','沒興趣'];
 let curChar = 'sugar', curFilter = '全部', query = '';
+let curSort = 'catbrand';
+try{ curSort = localStorage.getItem('collectionSort') || 'catbrand'; }catch(e){}
+const priceNum = i => { const m = String(i.price||'').replace(/,/g,'').match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : -1; };
+const brandKey = i => String(i.name||'').replace(/^[\s【\[（(]+/,'');
+function sortList(list){
+  const base = i => (typeof i.order === 'number' ? i.order : DATA[curChar].indexOf(i) * 10);
+  const byName = (a,b) => brandKey(a).localeCompare(brandKey(b),'zh-Hant');
+  const arr = [...list];
+  switch(curSort){
+    case 'catbrand': // 同類別（系列/購物分類）分組，組內依品牌名稱排
+      arr.sort((a,b)=> String(a.series||a.code||'').localeCompare(String(b.series||b.code||''),'zh-Hant') || byName(a,b)); break;
+    case 'name': arr.sort(byName); break;
+    case 'dateDesc': arr.sort((a,b)=>String(b.date).localeCompare(String(a.date)) || byName(a,b)); break;
+    case 'dateAsc': arr.sort((a,b)=>String(a.date).localeCompare(String(b.date)) || byName(a,b)); break;
+    case 'countDesc': arr.sort((a,b)=>(parseInt(b.count)||0)-(parseInt(a.count)||0) || byName(a,b)); break;
+    case 'priceDesc': arr.sort((a,b)=>priceNum(b)-priceNum(a) || byName(a,b)); break;
+    case 'priceAsc': arr.sort((a,b)=>(priceNum(a)<0?1e12:priceNum(a))-(priceNum(b)<0?1e12:priceNum(b)) || byName(a,b)); break;
+    case 'status': { const o={'已買':0,'未買':1,'沒興趣':2}; arr.sort((a,b)=>o[a.status]-o[b.status] || byName(a,b)); break; }
+    default: arr.sort((a,b)=>base(a)-base(b));
+  }
+  return arr;
+}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stClass = s => s === '已買' ? 'st-bought' : s === '沒興趣' ? 'st-skip' : 'st-want';
@@ -171,7 +216,7 @@ function renderFilters(){
     (curFilter === '全部' ? '（全部不顯示沒興趣）' : '');
 }
 function visible(){
-  return DATA[curChar].filter(i => {
+  return sortList(DATA[curChar].filter(i => {
     if (curFilter === '全部' && i.status === '沒興趣') return false;
     if (curFilter !== '全部' && i.status !== curFilter) return false;
     if (query){
@@ -179,7 +224,7 @@ function visible(){
       if (!hay.includes(query.toLowerCase())) return false;
     }
     return true;
-  });
+  }));
 }
 function thumbHTML(i){
   const ph = `<div class="ph"><span class="code">${esc(i.code !== '未查到' ? i.code : i.short)}</span><span class="nm">${esc(i.name)}</span></div>`;
@@ -246,6 +291,8 @@ $('introBtn').onclick = () => {
   $('introBtn').setAttribute('aria-expanded', open);
 };
 $('search').addEventListener('input', e => { query = e.target.value.trim(); renderGrid(); });
+$('sortSel').value = curSort;
+$('sortSel').addEventListener('change', e => { curSort = e.target.value; try{ localStorage.setItem('collectionSort', curSort); }catch(err){} renderGrid(); });
 function render(){ renderTabs(); renderIntro(); renderFilters(); renderGrid(); }
 render();
 </script>
@@ -274,6 +321,20 @@ const authConfig = {
 };
 const app=initializeApp(firebaseConfig), auth=getAuth(initializeApp(authConfig,"collectionAuth")), db=getFirestore(app);
 let user=null;
+function toast(msg){ const t=$id('toast'); if(!t) return; t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2200); }
+async function compressImage(file){
+  const bmp = await createImageBitmap(file).catch(()=>null);
+  let w,h,src;
+  if(bmp){ w=bmp.width; h=bmp.height; src=bmp; }
+  else { src = await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=URL.createObjectURL(file); }); w=src.naturalWidth; h=src.naturalHeight; }
+  const max=900, scale=Math.min(1, max/Math.max(w,h));
+  const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w*scale)); c.height=Math.max(1,Math.round(h*scale));
+  const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(src,0,0,c.width,c.height);
+  let q=0.85, url=c.toDataURL('image/jpeg',q);
+  while(url.length>650000 && q>0.45){ q-=0.12; url=c.toDataURL('image/jpeg',q); }
+  return url;
+}
+async function savePatch(i,patch){ await setDoc(doc(db,"collectionEdits",i.id),patch,{merge:true}); Object.assign(i,patch); }
 const $id=id=>document.getElementById(id);
 async function loadEdits(){
   try{
@@ -298,25 +359,69 @@ onAuthStateChanged(auth,u=>{
 $id('authBtn').onclick=async()=>{ try{ user?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ alert('登入失敗：'+e.message); } };
 window.renderEdit=function(i){
   const area=$id('editArea'); if(!area) return;
-  if(!user){ area.innerHTML='<p style="color:var(--muted);font-size:13px">登入後可編輯狀態、網友評價與價格。</p>'; return; }
+  if(!user){ area.innerHTML='<p style="color:var(--muted);font-size:12px">登入後可編輯狀態、網友評價、價格與圖片。</p>'; return; }
+  // 圖片上傳按鈕固定在詳情圖右下，不用下滑
+  const dimg=document.querySelector('.dimg');
+  if(dimg && !dimg.querySelector('.uploadbtn')){
+    const lab=document.createElement('label'); lab.className='uploadbtn'; lab.textContent='📷 上傳更換圖片';
+    lab.innerHTML='📷 上傳更換圖片<input type="file" accept="image/*" hidden>';
+    dimg.appendChild(lab);
+    lab.querySelector('input').onchange=async e=>{
+      const f=e.target.files[0]; if(!f) return;
+      lab.textContent='上傳中…';
+      try{
+        const url=await compressImage(f);
+        await savePatch(i,{img:url,updatedAt:Date.now(),editor:user.email||''});
+        render(); openDetail(i); toast('圖片已更換並同步 ✓');
+      }catch(err){ alert('圖片上傳失敗：'+err.message); lab.textContent='📷 上傳更換圖片'; }
+    };
+  }
   area.innerHTML=`<div class="editbox"><b>編輯（登入中，存到雲端）</b>
+    <div class="minirow">
+      <button class="minibtn" id="e_top" type="button">⬆ 置頂</button>
+      <button class="minibtn" id="e_up" type="button">↑ 上移</button>
+      <button class="minibtn" id="e_down" type="button">↓ 下移</button>
+      ${i.img?'<button class="minibtn" id="e_noimg" type="button">移除圖片</button>':''}
+    </div>
     <label>名稱</label><input id="e_name" value="${esc(i.name)}">
     <label>狀態</label><select id="e_status">${['未買','已買','沒興趣'].map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select>
-    <label>網友評價</label><textarea id="e_review" rows="4">${esc(i.review||'')}</textarea>
+    <label>網友評價</label><textarea id="e_review" rows="3">${esc(i.review||'')}</textarea>
     <label>被推薦次數</label><input id="e_count" value="${esc(i.count||'')}">
     <label>定價</label><input id="e_price" value="${esc(i.price||'')}">
     <label>購入價</label><input id="e_purchase" value="${esc(i.purchase||'')}">
-    <button class="savebtn" id="e_save">儲存到雲端</button>
-    <button class="delbtn" id="e_del">刪除這一件</button></div>`;
+    <div class="editactions"><button class="delbtn" id="e_del">刪除</button><button class="savebtn" id="e_save">儲存到雲端</button></div></div>`;
+  const move=async dir=>{
+    const list=DATA[curChar];
+    list.forEach((x,idx)=>{ if(typeof x.order!=='number') x.order=idx*10; });
+    const sorted=[...list].sort((a,b)=>a.order-b.order);
+    const pos=sorted.indexOf(i);
+    if(dir==='top'){ i.order=Math.min(...sorted.map(x=>x.order))-10; }
+    else{
+      const j=pos+dir; if(j<0||j>=sorted.length){ toast(dir<0?'已經在最上面':'已經在最下面'); return; }
+      const other=sorted[j]; const tmp=i.order; i.order=other.order; other.order=tmp;
+      try{ await setDoc(doc(db,"collectionEdits",other.id),{order:other.order,updatedAt:Date.now()},{merge:true}); }catch(e){}
+    }
+    try{ await setDoc(doc(db,"collectionEdits",i.id),{order:i.order,updatedAt:Date.now()},{merge:true});
+      curSort='default'; const sel=$id('sortSel'); if(sel) sel.value='default';
+      try{ localStorage.setItem('collectionSort','default'); }catch(e){}
+      render(); toast('排序已更新（自訂排序） ✓');
+    }catch(e){ alert('排序儲存失敗：'+e.message); }
+  };
+  $id('e_top').onclick=()=>move('top');
+  $id('e_up').onclick=()=>move(-1);
+  $id('e_down').onclick=()=>move(1);
+  const noimg=$id('e_noimg');
+  if(noimg) noimg.onclick=async()=>{ if(!confirm('移除這一件的圖片？')) return;
+    try{ await savePatch(i,{img:'',updatedAt:Date.now()}); render(); openDetail(i); toast('圖片已移除'); }catch(e){ alert('移除失敗：'+e.message); } };
   $id('e_save').onclick=async()=>{
     const patch={name:$id('e_name').value,status:$id('e_status').value,review:$id('e_review').value,count:$id('e_count').value,price:$id('e_price').value,purchase:$id('e_purchase').value,updatedAt:Date.now(),editor:user.email||''};
-    try{ await setDoc(doc(db,"collectionEdits",i.id),patch,{merge:true}); Object.assign(i,patch); render(); openDetail(i); alert('已儲存，公開站同步完成'); }
+    try{ await savePatch(i,patch); render(); openDetail(i); toast('已儲存，公開站同步完成 ✓'); }
     catch(e){ alert('儲存失敗：'+e.message); }
   };
   $id('e_del').onclick=async()=>{
     if(!confirm('確定刪除「'+i.name+'」？')) return;
     try{ await setDoc(doc(db,"collectionEdits",i.id),{deleted:true,updatedAt:Date.now()},{merge:true});
-      DATA[curChar]=DATA[curChar].filter(x=>x.id!==i.id); closeDetail(); render(); }
+      DATA[curChar]=DATA[curChar].filter(x=>x.id!==i.id); closeDetail(); render(); toast('已刪除'); }
     catch(e){ alert('刪除失敗：'+e.message); }
   };
 };
@@ -325,7 +430,8 @@ $id('addBtn').onclick=async()=>{
   const review=prompt('網友評價（可留空）')||'';
   const id=curChar+'-new-'+Date.now();
   const item={id,isNew:true,char:curChar,name,review,status:'未買',series:'',short:'',code:'',date:'',price:'',purchase:'',count:'',img:'',link:'',size:'',tag:'',nameOrig:'',seriesOrig:''};
-  try{ await setDoc(doc(db,"collectionEdits",id),item); DATA[curChar].unshift(item); render(); }
+  item.order=Math.min(0,...DATA[curChar].map(x=>typeof x.order==='number'?x.order:0))-10;
+  try{ await setDoc(doc(db,"collectionEdits",id),item); DATA[curChar].unshift(item); render(); openDetail(item); toast('已新增，可直接上傳圖片'); }
   catch(e){ alert('新增失敗：'+e.message); }
 };
 loadEdits();

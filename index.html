@@ -63,6 +63,8 @@ h1{margin:0;font-size:20px;letter-spacing:.18em;color:#d14d82}
 .st-bought{background:var(--green-soft);color:var(--green)}
 .st-want{background:var(--pink-soft);color:#d14d82}
 .st-skip{background:var(--grey-soft);color:var(--grey)}
+.statussel{position:absolute;top:6px;left:6px;z-index:3;font-size:11px;font-weight:700;padding:2px 4px;border:0;border-radius:999px;cursor:pointer;max-width:86px}
+.statussel-inline{font-size:12.5px;font-weight:700;padding:3px 8px;border:0;border-radius:999px;cursor:pointer}
 .ltag{position:absolute;top:6px;right:6px;z-index:2;font-size:11px;font-weight:700;
   padding:2px 8px;border-radius:999px;background:var(--tag-soft);color:var(--tag)}
 .meta{padding:7px 8px 9px;font-size:12px;color:var(--muted);line-height:1.5}
@@ -247,14 +249,17 @@ function renderGrid(){
   $('grid').innerHTML = list.map(i => {
     const idx = DATA[curChar].indexOf(i);
     const below = curChar==='shopping' ? i.name : (i.code !== '未查到' ? i.code : i.short);
-    return `<button class="card${i.status==='已買'?'':' grey'}" data-idx="${idx}" aria-label="${esc(i.name)}">
+    const statusHTML = window.__canEdit
+      ? `<select class="statussel ${stClass(i.status)}" aria-label="狀態" onclick="event.stopPropagation()" onchange="window.__setStatus(event,${idx},this.value)">${['未買','已買','沒興趣'].map(x=>`<option value="${x}" ${x===i.status?'selected':''}>${x}</option>`).join('')}</select>`
+      : `<span class="status ${stClass(i.status)}">${i.status}</span>`;
+    return `<div class="card${i.status==='已買'?'':' grey'}" data-idx="${idx}" role="button" tabindex="0" aria-label="${esc(i.name)}">
       <div class="thumb">
-        <span class="status ${stClass(i.status)}">${i.status}</span>
+        ${statusHTML}
         ${i.tag ? `<span class="ltag">${esc(i.tag)}</span>` : ''}
         ${thumbHTML(i)}
       </div>
       <div class="meta">${esc(i.date)}<br><span class="code">${esc(below)}</span></div>
-    </button>`;
+    </div>`;
   }).join('');
   $('grid').querySelectorAll('.card').forEach(b => b.onclick = () => openDetail(DATA[curChar][+b.dataset.idx]));
 }
@@ -271,7 +276,7 @@ function openDetail(i, startEdit){
     <h2 class="dname">${esc(i.name)}</h2>
     ${i.nameOrig ? `<div class="dorig">${esc(i.nameOrig)}</div>` : ''}
     <dl class="rows">
-      ${row('狀態', `<span class="pill ${stClass(i.status)}">${i.status}</span>`)}
+      ${row('狀態', `<span id="statusArea"><span class="pill ${stClass(i.status)}">${i.status}</span></span>`)}
       ${i.brand && i.brand!=='未明' ? row('品牌', esc(i.brand)) : ''}
       ${i.category ? row('類別', esc(i.category)) : ''}
       ${i.series ? row('系列（產品類型）', esc(i.series) + seriesSmall) : ''}
@@ -364,8 +369,15 @@ onAuthStateChanged(auth,u=>{
   $id('authState').textContent=u?('已登入：'+(u.displayName||u.email)):'公開瀏覽中';
   $id('authBtn').textContent=u?'登出':'Google 登入編輯';
   $id('addBtn').hidden=!u;
+  window.__canEdit=!!u; render();
 });
 $id('authBtn').onclick=async()=>{ try{ user?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ alert('登入失敗：'+e.message); } };
+window.__setStatus=async(ev,idx,val)=>{
+  ev.stopPropagation(); if(!user) return;
+  const i=DATA[curChar][idx]; if(!i || i.status===val) return;
+  try{ await savePatch(i,{status:val,updatedAt:Date.now(),editor:user.email||''}); render(); toast('狀態已改為「'+val+'」並同步 ✓'); }
+  catch(e){ alert('狀態儲存失敗：'+e.message); render(); }
+};
 window.renderEdit=function(i, startEdit){
   const area=$id('editArea'); if(!area) return;
   if(!user){ area.innerHTML=''; return; }
@@ -375,6 +387,15 @@ window.renderEdit=function(i, startEdit){
       const b=document.createElement('button'); b.className='editbtn'; b.textContent='編輯';
       b.onclick=()=>window.renderEdit(i,true);
       sheet.insertBefore(b, sheet.children[1]||null);
+    }
+    const sa=$id('statusArea');
+    if(sa){
+      sa.innerHTML=`<select id="d_status" class="statussel-inline ${stClass(i.status)}" aria-label="狀態">${['未買','已買','沒興趣'].map(x=>`<option value="${x}" ${x===i.status?'selected':''}>${x}</option>`).join('')}</select>`;
+      $id('d_status').onchange=async e=>{
+        const val=e.target.value;
+        try{ await savePatch(i,{status:val,updatedAt:Date.now(),editor:user.email||''}); render(); openDetail(i); toast('狀態已改為「'+val+'」並同步 ✓'); }
+        catch(err){ alert('狀態儲存失敗：'+err.message); openDetail(i); }
+      };
     }
     area.innerHTML=''; return;
   }

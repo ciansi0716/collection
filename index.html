@@ -22,6 +22,7 @@ body{max-width:880px;margin:0 auto;padding:0 10px 28px}
 header{padding:10px 4px 2px;text-align:center}
 h1{margin:0;font-size:20px;letter-spacing:.18em;color:#d14d82}
 .sub{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.tab{white-space:nowrap;overflow:hidden}.tab small{white-space:nowrap}
 .toolbar{position:sticky;top:0;z-index:40;background:var(--bg);padding:6px 0 4px;border-bottom:1px solid var(--line)}
 .searchrow{display:flex;gap:6px;margin-bottom:6px}
 .sortsel{flex:0 0 auto;max-width:42%;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:0 8px;height:30px;font-size:12px;color:var(--ink);outline:none}
@@ -204,7 +205,7 @@ function counts(items){
 }
 function renderTabs(){
   $('tabs').innerHTML = Object.entries(CHARS).map(([k,v]) =>
-    `<button class="tab${k===curChar?' on':''}" data-char="${k}">${v.label}<small>${v.sub}・${DATA[k].length} 件</small></button>`).join('');
+    `<button class="tab${k===curChar?' on':''}" data-char="${k}">${v.label}<small>${DATA[k].length} 件</small></button>`).join('');
   $('tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => {
     curChar = b.dataset.char; curFilter = '全部'; query = ''; $('search').value = '';
     $('intro').classList.remove('open'); $('introBtn').setAttribute('aria-expanded','false');

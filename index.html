@@ -262,7 +262,17 @@ const firebaseConfig = {
     messagingSenderId: "951060497354",
     appId: "1:951060497354:web:68f52626b13cc051870533"
 };
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+// Google 登入用已授權 ciansi0716.github.io 的 anime-list-public 專案；
+// anime-tracker-1ecb9 未設定 Auth 授權網域，直接登入會失敗。編輯資料仍存原專案 collectionEdits。
+const authConfig = {
+    apiKey: "AIzaSyDHZrc1M3ToUrlmwdDomaSaI-qtp-Q26W4",
+    authDomain: "anime-list-public.firebaseapp.com",
+    projectId: "anime-list-public",
+    storageBucket: "anime-list-public.firebasestorage.app",
+    messagingSenderId: "103144977690",
+    appId: "1:103144977690:web:682a319180574c4eb4a8a3"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(initializeApp(authConfig,"collectionAuth")), db=getFirestore(app);
 let user=null;
 const $id=id=>document.getElementById(id);
 async function loadEdits(){

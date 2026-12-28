@@ -121,7 +121,7 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-
 <body>
 <header>
   <h1>收 集 冊</h1>
-  <p class="sub">蓬蓬兔・大耳狗・購物 公開圖鑑</p><div class="authbar"><span id="authState">公開瀏覽中</span><button id="authBtn" class="authbtn">Google 登入編輯</button><button id="addBtn" class="authbtn" hidden>＋新增</button></div>
+  <p class="sub">蓬蓬兔・大耳狗・購物 公開圖鑑</p><div class="authbar"><span id="authState">公開瀏覽中</span><button id="syncBtn" class="authbtn">同步</button><button id="authBtn" class="authbtn">Google 登入編輯</button><button id="addBtn" class="authbtn" hidden>＋新增</button></div>
 </header>
 
 <div class="toolbar">
@@ -400,6 +400,7 @@ onAuthStateChanged(auth,u=>{
   $id('addBtn').hidden=!user;
   window.__canEdit=!!user; render();
 });
+$id('syncBtn').onclick=()=>{ location.href=location.pathname+'?v='+Date.now(); };
 $id('authBtn').onclick=async()=>{ try{ rawUser?await signOut(auth):await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ alert('登入失敗：'+e.message); } };
 window.__setStatus=async(ev,idx,val)=>{
   ev.stopPropagation(); if(!user) return;
